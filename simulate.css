@@ -1,0 +1,22 @@
+.sim-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 14px; margin-top: 8px; }
+#sim-map { height: 520px; border: 1px solid var(--line); border-radius: 6px; margin-top: 10px; background: #e8efec; }
+#sim-map .leaflet-image-layer { image-rendering: pixelated; }
+.sim-play { display: flex; gap: 8px; align-items: center; }
+.sim-layers { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: .88rem; }
+.sim .sim-layers label { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; color: var(--ink); }
+.sim-charts { margin-top: 14px; }
+.sim-charts h2 { font-size: 1.3rem; }
+#sim-chart { height: 260px; width: 100%; }
+#sim-stage { height: 170px; width: 100%; }
+.sim-method { margin-top: 14px; font-size: .84rem; line-height: 1.45; }
+.sim-method p { margin: 8px 0 0; }
+.sim-legend { background: #fff; padding: 7px 9px; border-radius: 4px; font: 12px Arial, sans-serif; color: #24434a; line-height: 1.45; box-shadow: 0 1px 4px rgba(0,0,0,.2); min-width: 120px; }
+.sim-legend .bar { height: 9px; border-radius: 2px; margin: 4px 0 2px; }
+.sim-legend .ends { display: flex; justify-content: space-between; }
+.sim .settings label { font-weight: 600; }
+#sim-reset { margin-top: 4px; }
+@media (max-width: 800px) { .sim-layout { grid-template-columns: minmax(0, 1fr); } #sim-map { height: 400px; } }
+
+.sim-cases { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.sim-cases a { padding: .3rem .75rem; border: 1px solid #b9c9c4; border-radius: 999px; text-decoration: none; color: inherit; font-size: .9rem; }
+.sim-cases a[aria-current] { background: #0b5b52; border-color: #0b5b52; color: #fff; }

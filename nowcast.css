@@ -1,0 +1,16 @@
+.nc-controls { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; margin-top: 12px; font-size: .88rem; }
+.nc-controls > label { font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+.nc-label { font-weight: 700; color: var(--ink); margin-right: 4px; }
+.nc-maps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.nc-maps figure { margin: 0; }
+.nc-maps figcaption { font-size: .86rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.nc-map { height: 470px; border: 1px solid var(--line); border-radius: 6px; background: #e8efec; }
+.nc-map .leaflet-image-layer { image-rendering: pixelated; }
+#nc-chart { height: 250px; width: 100%; }
+.nc-skill { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 8px; }
+.nc-skill th, .nc-skill td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: right; }
+.nc-skill th:first-child, .nc-skill td:first-child { text-align: left; }
+.nc-skill td.best { font-weight: 700; color: #0b5b52; }
+.nc-findings { font-size: .95rem; line-height: 1.5; }
+.nc-findings li { margin-bottom: 6px; }
+@media (max-width: 860px) { .nc-maps { grid-template-columns: 1fr; } .nc-map { height: 380px; } }

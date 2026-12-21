@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <title>GhatCast — Kerala rainfall archive</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="hydrology.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <a class="brand" href="./">GhatCast</a>
+      <nav aria-label="Sections">
+        <a href="#explorer">Event explorer</a>
+        <a href="replay.html">Storm replay</a><a href="nowcast.html">Storm nowcast</a><a href="simulate.html">Storm simulation</a>
+        <a href="#sources">Data sources</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Kerala Western Ghats</p>
+      <h1 id="title">Rainfall event archive</h1>
+      <p>Explore gauge readings and regional rainfall estimates around the Kootickal and Wayanad storms.</p>
+    </section>
+    <p id="status" role="status">Loading the local rainfall snapshot…</p>
+    <section id="explorer" aria-labelledby="explorer-heading" hidden>
+      <div class="section-head">
+        <h2 id="explorer-heading">Event explorer</h2>
+        <div id="events" class="events" role="group" aria-label="Event"></div>
+      </div>
+      <div class="case">
+        <div><strong id="case-area"></strong><span id="case-window"></span></div>
+        <p id="case-note"></p>
+      </div>
+      <div class="map-panel" id="map-panel">
+        <div id="map" role="region" aria-label="Map of rain gauges and hydrology layers for this event"></div>
+        <p class="map-caption" id="map-caption"></p>
+        <p class="map-caption" id="map-hydrology-status" aria-live="polite"></p>
+        <details class="map-caption">
+          <summary>Hydrology layers and sources</summary>
+          <p>Use the map's layer control to toggle the teal terrain catchment and outlet, blue drainage paths, orange slopes of at least 30°, or the cyan river-stage gauge. Drainage paths start where at least 1 km² contributes in the terrain model.</p>
+          <p>The terrain catchment represents flow to one candidate outlet. Ask the basin team to check the outlet, drainage connections, culverts and basin boundaries before using it for routing. The colour overlays show terrain properties.</p>
+          <p id="map-hydrology-credits"></p>
+        </details>
+      </div>
+      <div class="workspace">
+        <article class="chart-panel" aria-labelledby="chart-title">
+          <div class="chart-head">
+            <div>
+              <p class="eyebrow" id="series-type"></p>
+              <h3 id="chart-title">Rainfall</h3>
+            </div>
+            <label class="series-control" for="series">
+              Station or grid cell
+              <select id="series"></select>
+            </label>
+          </div>
+          <div id="metrics" class="metrics"></div>
+          <div class="plot" id="plot">
+            <canvas id="rain-chart" role="img" aria-describedby="chart-caption"></canvas>
+            <div id="tooltip" class="tooltip" hidden></div>
+          </div>
+          <p id="chart-caption" class="chart-caption"></p>
+          <details class="records">
+            <summary id="record-summary">Show rainfall records</summary>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th scope="col">Reported time</th><th scope="col">Rainfall (mm)</th><th scope="col">Note</th></tr></thead>
+                <tbody id="record-rows"></tbody>
+              </table>
+            </div>
+          </details>
+          <p id="no-records" hidden>No rainfall records are available for this window.</p>
+        </article>
+        <aside class="evidence" aria-labelledby="evidence-heading">
+          <h3 id="evidence-heading">About this series</h3>
+          <div id="evidence-body"></div>
+          <a id="source-link" class="text-link" target="_blank" rel="noopener noreferrer">Open source ↗</a>
+          <div class="baseline" id="baseline" hidden>
+            <h4>Archive persistence check</h4>
+            <p id="baseline-result"></p>
+            <p>Uses the previous day’s grid value for the next day. This measures a historical baseline on the selected grid cell.</p>
+          </div>
+          <button type="button" id="download">Download series CSV</button>
+        </aside>
+      </div>
+    </section>
+    <section id="sources" aria-labelledby="sources-heading" hidden>
+      <div class="section-head">
+        <h2 id="sources-heading">Data sources</h2>
+        <span id="inventory-total"></span>
+      </div>
+      <div class="table-scroll source-table">
+        <table>
+          <thead><tr><th scope="col">Source</th><th scope="col">Product</th><th scope="col">Collection</th></tr></thead>
+          <tbody id="source-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><p>GhatCast research prototype. Historical rainfall for research and verification.</p></footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <title>Storm nowcast · GhatCast</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="replay.css">
+  <link rel="stylesheet" href="simulate.css">
+  <link rel="stylesheet" href="nowcast.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="nowcast.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <a class="brand" href="./">GhatCast</a>
+      <nav aria-label="Sections"><a href="./#explorer">Event map</a><a href="replay.html">Storm replay</a><a href="nowcast.html" aria-current="page">Storm nowcast</a><a href="simulate.html">Storm simulation</a><a href="./#sources">Data sources</a></nav>
+    </div>
+  </header>
+  <main class="wrap replay sim">
+    <section class="intro" aria-labelledby="title">
+      <nav class="sim-cases" aria-label="Event"><a href="?case=kootickal-2021" data-case="kootickal-2021">Kootickal, Oct 2021</a><a href="?case=wayanad-2024" data-case="wayanad-2024">Wayanad, Jul 2024</a></nav>
+      <p class="eyebrow">Kerala Western Ghats · rain before it lands</p>
+      <h1 id="title">Storm nowcast</h1>
+      <p id="nc-lede"></p>
+      <p class="mode">Research demonstration. It replays what a simple nowcast would have said at each half-hour, using only the data available at that moment, then checks it against what the gauges recorded next. Use official IMD and KSDMA warnings for safety decisions.</p>
+    </section>
+    <p id="nc-status" role="status">Loading gauges and winds…</p>
+    <div id="nc-ui" hidden>
+      <section class="replay-panel" aria-labelledby="map-heading">
+        <div class="chart-head">
+          <div><p class="eyebrow" id="nc-clock"></p><h2 id="map-heading">Forecast against what actually fell</h2></div>
+          <div class="sim-play">
+            <button type="button" id="nc-play" class="primary">Play</button>
+            <select id="nc-speed" aria-label="Playback speed"><option value="300">Slow</option><option value="140" selected>Normal</option><option value="60">Fast</option></select>
+          </div>
+        </div>
+        <div class="nc-controls">
+          <label>Look ahead
+            <select id="nc-lead"><option value="1">30 minutes</option><option value="2" selected>1 hour</option><option value="3">90 minutes</option><option value="4">2 hours</option></select>
+          </label>
+          <div class="sim-layers" role="radiogroup" aria-label="How the storm moves">
+            <span class="nc-label">Storm motion</span>
+            <label><input type="radio" name="motion" value="gfs" checked> Steering wind (GFS, 850 hPa)</label>
+            <label><input type="radio" name="motion" value="track"> Tracked from the gauges</label>
+            <label><input type="radio" name="motion" value="none"> None (rain stays put)</label>
+          </div>
+        </div>
+        <div class="nc-maps">
+          <figure><figcaption id="cap-fc"></figcaption><div id="map-fc" class="nc-map" role="region" aria-label="Nowcast map"></div></figure>
+          <figure><figcaption id="cap-ob"></figcaption><div id="map-ob" class="nc-map" role="region" aria-label="Observed rain map"></div></figure>
+        </div>
+        <div class="slider"><input id="nc-time" type="range" min="0" value="0" aria-label="Forecast issue time"></div>
+        <div class="metrics" id="nc-metrics"></div>
+        <p class="source-note">Grey: more than 25 km from any working gauge, so the rain there is unknown. When the wind carries that unknown area over the catchment, the nowcast has nothing to say; that is the gap radar fills. Circles: gauges, coloured by the rain they recorded.</p>
+      </section>
+
+      <section class="replay-panel sim-charts" aria-labelledby="chart-heading">
+        <p class="eyebrow" id="chart-eyebrow">Over the catchment</p>
+        <h2 id="chart-heading">Would we have seen the burst coming?</h2>
+        <div class="replay-plot"><canvas id="nc-chart" role="img" aria-label="Catchment rain observed and forecast"></canvas></div>
+        <p class="source-note" id="chart-note"></p>
+      </section>
+
+      <section class="replay-panel sim-charts" aria-labelledby="skill-heading">
+        <p class="eyebrow">Whole event, every gauge</p>
+        <h2 id="skill-heading">How good is a simple nowcast?</h2>
+        <div id="nc-skill"></div>
+        <p class="source-note">Heavy rain means 10 mm/h or more at a gauge. Critical success index (CSI) = hits ÷ (hits + misses + false alarms); 1 is perfect, 0 is useless. Scored at every gauge for every half-hour issue time in the event, using only rain recorded up to the issue time. "None" is the persistence baseline any method has to beat.</p>
+      </section>
+
+      <section class="replay-panel sim-charts" aria-labelledby="why-heading">
+        <h2 id="why-heading">What this shows, and what GhatCast adds</h2>
+        <div id="nc-findings" class="nc-findings"></div>
+        <details class="sim-method"><summary>How the nowcast works</summary>
+          <p><b>Rain field.</b> Every 30 minutes the rain recorded at each working gauge is spread onto a 2 km grid by inverse-distance weighting (gauges within 40 km). Cells more than 25 km from any gauge are left unknown. Gauges that report the same non-zero value for three hours are dropped as stuck.</p>
+          <p><b>Motion.</b> Either the GFS 850 hPa wind averaged over the region (a common proxy for the steering flow), or the shift that best lines up consecutive rain fields, averaged over the last two hours.</p>
+          <p><b>Nowcast.</b> The latest rain field is moved along the motion vector for the look-ahead time, with no growth or decay. This is classic extrapolation nowcasting; operational systems (pySTEPS, IMD) do the same with radar every 5–10 minutes.</p>
+          <p><b>Limits.</b> Gauges see rain only where they are; convective cells that form between gauges are missed. The gauge clock is assumed to be IST. GFS winds are 6-hourly forecasts, interpolated in time.</p>
+        </details>
+      </section>
+      <p class="source-note" id="nc-credits"></p>
+    </div>
+  </main>
+  <footer class="wrap"><p>GhatCast research prototype. Historical rainfall for research and verification.</p></footer>
+</body>
+</html>

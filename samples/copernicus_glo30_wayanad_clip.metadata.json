@@ -1,0 +1,39 @@
+{
+  "title": "Copernicus GLO-30 DSM, Wayanad clip",
+  "source_url": "https://registry.opendata.aws/copernicus-dem/",
+  "raw_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E076_00_DEM/Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif",
+  "license_url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+  "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "liability_notice": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+  "accessed_date": "2026-12-17",
+  "release": "Copernicus DEM 2021 release, AWS GLO-30 Public",
+  "role": "Static terrain context",
+  "horizontal_crs": "EPSG:4326",
+  "georeferencing": "PixelIsPoint; northwest node 76.05 E, 11.60 N; nodes advance east and south at 1 arc-second spacing",
+  "unit": "m",
+  "dimensions": {
+    "cols": 720,
+    "rows": 720
+  },
+  "clip_source_window_pixels": [
+    180,
+    1440,
+    900,
+    2160
+  ],
+  "northwest_node_lon_lat": [
+    76.05,
+    11.6
+  ],
+  "southeast_node_lon_lat": [
+    76.24972222222222,
+    11.400277777777777
+  ],
+  "min_max_elevation_m": {
+    "min": 29.0,
+    "max": 2329.876953125
+  },
+  "raw_sha256": "717edb70dcd7f132ebf44466189a9f461d8137b3c36713ee407b8456f1f14884",
+  "clip_sha256": "2e24e00602ce50e5bc493f7699d05896e312488c05c38f084b7e47f338e3d9d2",
+  "transformation": "Cropped the native digital surface model to Wayanad, retained values and geographic grid, and wrote a deflate-compressed GeoTIFF. No resampling."
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <title>Storm replay · GhatCast</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="replay.css">
+  <script src="replay.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <a class="brand" href="./">GhatCast</a>
+      <nav aria-label="Sections"><a href="./#explorer">Event map</a><a href="replay.html" aria-current="page">Storm replay</a><a href="nowcast.html">Storm nowcast</a><a href="simulate.html">Storm simulation</a><a href="./#sources">Data sources</a></nav>
+    </div>
+  </header>
+  <main class="wrap replay">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Kerala Western Ghats</p>
+      <h1 id="title">Storm replay</h1>
+      <p>Replay rainfall from Kootickal or Wayanad and explore how soil storage, runoff and slope stability respond to the same storm.</p>
+      <p class="mode">Research scenarios with uncalibrated parameters. Use official warnings for safety decisions.</p>
+    </section>
+    <p id="replay-status" role="status">Loading historical inputs…</p>
+    <div id="replay-ui" hidden>
+      <div class="replay-controls">
+        <label>Case <select id="replay-case"></select></label>
+        <label>Rainfall input <select id="replay-input"></select></label>
+        <label class="upload">Import radar rainfall CSV <input id="replay-file" type="file" accept=".csv,text/csv"></label>
+      </div>
+      <p id="input-note" class="source-note"></p>
+      <details class="import-format"><summary>Radar CSV format</summary>
+        <p>Supply catchment-mean rainfall depth in mm for each regular interval. Header <code>valid_time_utc,rain_mm</code>. Use UTC interval-end timestamps such as <code>2024-07-29T18:00Z</code>. Confirm actual dry intervals before entering zero. Import stays in this browser.</p>
+      </details>
+      <div class="replay-layout">
+        <section class="replay-panel" aria-labelledby="replay-heading">
+          <div class="chart-head">
+            <div><p class="eyebrow">Rainfall and model response</p><h2 id="replay-heading">Event timeline</h2></div>
+            <button id="step-play" class="primary" type="button">Play</button>
+          </div>
+          <label class="slider" for="replay-time"><span id="step-label"></span><input type="range" id="replay-time" min="0" value="0"></label>
+          <div id="replay-metrics" class="metrics"></div>
+          <div class="replay-plot"><canvas id="hydro-chart" role="img" aria-describedby="timeline-note"></canvas></div>
+          <p id="timeline-note" class="source-note">Bars show rainfall depth in blue and routed runoff depth in green. The vertical line shows the selected interval.</p>
+          <p id="scenario-note" class="source-note"></p>
+        </section>
+        <aside class="replay-panel controls-side" aria-labelledby="assumptions-title">
+          <h2 id="assumptions-title">Scenario assumptions</h2>
+          <div class="settings">
+            <label>Soil storage capacity, mm <input id="capacity" type="number" min="1" max="1000" step="1"></label>
+            <label>Initial soil wetness, % <input id="initialWetness" type="number" min="0" max="100" step="1"></label>
+            <label>Soil drainage time, h <input id="drainage" type="number" min="1" max="720" step="1"></label>
+            <label>Runoff routing time, h <input id="routing" type="number" min="1" max="720" step="1"></label>
+          </div>
+          <details>
+            <summary>Slope parameters</summary>
+            <div class="settings">
+              <label>Slope angle, ° <input id="slope" type="number" min="1" max="75" step=".1"></label>
+              <label>Soil depth, m <input id="soilDepth" type="number" min=".1" max="10" step=".1"></label>
+              <label>Cohesion, kPa <input id="cohesion" type="number" min="0" max="50" step=".1"></label>
+              <label>Friction angle, ° <input id="friction" type="number" min="5" max="60" step=".1"></label>
+            </div>
+          </details>
+          <p id="scenario-error" role="alert" hidden></p>
+          <p class="source-note">Soil fills first. Excess rain enters a reservoir that drains over time. The slope calculation uses simulated wetness as a proxy for pore-water pressure.</p>
+        </aside>
+      </div>
+      <section class="replay-panel compare" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">River gauge and storm evidence</h2>
+        <div class="evidence-grid">
+          <div>
+            <h3 id="stage-title">Observed river level</h3>
+            <div id="stage-wrap">
+              <canvas id="stage-chart" role="img" aria-describedby="stage-detail"></canvas>
+            </div>
+            <p id="stage-detail" class="source-note"></p>
+            <a id="stage-link" target="_blank" rel="noopener noreferrer" hidden>NWDP stage archive</a>
+          </div>
+          <div>
+            <h3>Archived atmospheric fields</h3>
+            <div id="atmosphere-ui" hidden>
+              <label class="atmos-label">Forecast valid time <select id="atmos-time"></select></label>
+              <div id="atmosphere-values" class="atmos-metrics"></div>
+              <canvas id="wind-chart" role="img" aria-label="Modeled winds on the NOAA forecast grid and modeled cloud ice"></canvas>
+              <p class="source-note">Blue arrows show 850 hPa model wind. Violet marks show 400 hPa model cloud ice. The ring marks the event location.</p>
+            </div>
+            <p id="atmosphere-note" class="source-note"></p>
+            <p class="source-note">Modeled winds describe the air at the selected level. Radar radial velocity, storm motion and ice retrievals require event-specific observations.</p>
+            <p id="case-reference"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><p>Historical research with source-specific clocks and observation footprints.</p></footer>
+</body>
+</html>
