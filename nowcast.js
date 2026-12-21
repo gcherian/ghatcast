@@ -340,6 +340,7 @@ function drawSkill() {
   const note = document.createElement("p"); note.className = "source-note";
   note.textContent = `Scored on ${LEADS.map(L => `${skill.none[L].n.toLocaleString("en-IN")}`).join(" / ")} gauge-half-hours (30 min to 2 h). Cases where the moved rain came from an unknown area (no gauge upwind) were left out for every method alike: ${LEADS.map(L => skill.none[L].skipped.toLocaleString("en-IN")).join(" / ")}.`;
   byId("nc-skill").replaceChildren(t, note);
+  byId("nc-skill").dataset.skill = JSON.stringify(skill);
 
   const g = skill.gfs[2], p = skill.none[2], tr = skill.track[2];
   const cmp = (a, b) => a > b + 0.02 ? "better than" : a < b - 0.02 ? "worse than" : "about the same as";

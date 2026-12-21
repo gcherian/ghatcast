@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <title>Verification scorecard · GhatCast</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="replay.css">
+  <link rel="stylesheet" href="simulate.css">
+  <style>
+    table.sc{width:100%;border-collapse:collapse;font-size:.9rem;margin:.5rem 0 1rem}
+    table.sc th,table.sc td{padding:.4rem .55rem;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+    table.sc td.n{text-align:right;font-variant-numeric:tabular-nums}
+    table.sc td.best{background:#e3f3ea;font-weight:600}
+    table.sc small{color:#555;font-weight:400}
+    .sc-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+    .bar{height:14px;background:#2a5cc4;border-radius:2px}
+    .barrow{display:grid;grid-template-columns:150px 1fr 48px;gap:.5rem;align-items:center;font-size:.85rem;margin:.2rem 0}
+    dl.def dt{font-weight:600;margin-top:.5rem}
+  </style>
+  <script src="scorecard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <a class="brand" href="./">GhatCast</a>
+      <nav aria-label="Sections"><a href="./#explorer">Event map</a><a href="replay.html">Storm replay</a><a href="nowcast.html">Storm nowcast</a><a href="simulate.html">Storm simulation</a><a href="live.html">Live rainfall</a><a href="scorecard.html" aria-current="page">Scorecard</a><a href="./#sources">Data sources</a></nav>
+    </div>
+  </header>
+  <main class="wrap replay sim">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">GhatCast-Bench · baseline results</p>
+      <h1 id="title">Verification scorecard</h1>
+      <p>How well three simple nowcasts predicted heavy rain at the telemetry gauges, 30 minutes to 2 hours ahead, in the Kootickal 2021 and Wayanad 2024 storms. Each forecast uses only the data available at that moment and is checked against what the gauge recorded next.</p>
+      <p class="mode">These are baselines, not GhatCast's AI models. They set the bar the funded models must beat. Scores come from the same code as the Storm nowcast page.</p>
+    </section>
+    <p id="sc-status" role="status">Loading scores…</p>
+    <div id="sc-body"></div>
+    <section class="replay-panel">
+      <h2>How to read the scores</h2>
+      <dl class="def">
+        <dt>Heavy rain</dt><dd id="sc-thresh"></dd>
+        <dt>CSI (critical success index)</dt><dd>Hits ÷ (hits + misses + false alarms). 1 is perfect, 0 is no skill. The main score.</dd>
+        <dt>POD (probability of detection)</dt><dd>Share of heavy-rain half-hours that were forecast.</dd>
+        <dt>FAR (false alarm ratio)</dt><dd>Share of heavy-rain forecasts that did not happen. Lower is better.</dd>
+        <dt>Error</dt><dd>Mean absolute error of the rain rate at the gauge, mm per hour, over all gauge-half-hours.</dd>
+        <dt>Methods</dt><dd><b>Persistence</b>: the rain stays where it is. <b>Steering wind</b>: the rain moves with the GFS 850 hPa wind. <b>Tracked from gauges</b>: the rain moves the way it moved across the gauges in the last hours.</dd>
+      </dl>
+      <p>Scores are left out where fewer than <span id="sc-min"></span> gauge-half-hours could be checked (rain arriving from areas with no gauge upwind cannot be scored).</p>
+    </section>
+  </main>
+  <footer class="wrap"><p>GhatCast research prototype. Gauges: Kerala Surface Water Department telemetry via NWDP; winds: NOAA GFS.</p></footer>
+</body>
+</html>
