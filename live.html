@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <title>Live rainfall · GhatCast</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="replay.css">
+  <link rel="stylesheet" href="simulate.css">
+  <style>
+    #lv-map{height:560px;border-radius:8px}
+    .lv-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+    .lv-bar label{display:flex;gap:.3rem;align-items:center}
+    #lv-hour{flex:1;min-width:220px}
+    .lv-legend{display:flex;gap:.25rem;font-size:.8rem;align-items:center;flex-wrap:wrap}
+    .lv-legend span{display:inline-block;width:22px;height:12px;border-radius:2px}
+    table.lv{width:100%;border-collapse:collapse;font-size:.9rem}
+    table.lv th,table.lv td{padding:.35rem .5rem;border-bottom:1px solid #ddd;text-align:left}
+    table.lv td.n{text-align:right;font-variant-numeric:tabular-nums}
+  </style>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="live.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <a class="brand" href="./">GhatCast</a>
+      <nav aria-label="Sections"><a href="./#explorer">Event map</a><a href="replay.html">Storm replay</a><a href="nowcast.html">Storm nowcast</a><a href="simulate.html">Storm simulation</a><a href="live.html" aria-current="page">Live rainfall</a><a href="./#sources">Data sources</a></nav>
+    </div>
+  </header>
+  <main class="wrap replay sim">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Kerala Western Ghats · today</p>
+      <h1 id="title">Live rainfall</h1>
+      <p>Rainfall over the last 24 hours and the next 6 hours on a 0.25° grid across Kerala's hill districts, refreshed every 15 minutes. Turn on the radar layer to see global composite radar where coverage exists.</p>
+      <p class="mode">Research demonstration. Values are weather-model estimates from Open-Meteo (blended national and global models), not gauge or IMD radar measurements. Use official IMD and KSDMA warnings for safety decisions.</p>
+    </section>
+    <p id="lv-status" role="status">Loading rainfall…</p>
+    <section class="replay-panel">
+      <div class="lv-bar">
+        <strong id="lv-clock"></strong>
+        <input type="range" id="lv-hour" min="0" max="29" value="23" aria-label="Hour">
+        <button type="button" id="lv-play" class="primary">Play</button>
+        <label><input type="checkbox" id="lv-radar"> Radar (RainViewer)</label>
+      </div>
+      <div class="lv-legend" id="lv-legend"></div>
+      <div id="lv-map" aria-label="Rainfall map"></div>
+    </section>
+    <section class="replay-panel">
+      <h2>Places to watch</h2>
+      <p>Rain in the last 24 hours and expected in the next 6 hours at the event sites and hill towns.</p>
+      <table class="lv"><thead><tr><th>Place</th><th>Last 24 h, mm</th><th>Next 6 h, mm</th><th>Chance of rain, next 6 h</th></tr></thead><tbody id="lv-sites"></tbody></table>
+    </section>
+  </main>
+  <footer class="wrap"><p>GhatCast research prototype. Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0); radar by <a href="https://www.rainviewer.com/">RainViewer</a>.</p></footer>
+</body>
+</html>
