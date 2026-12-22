@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <title>Data plan and owners · GhatCast</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="replay.css">
+  <link rel="stylesheet" href="simulate.css">
+  <style>
+    table.dp{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0 1.25rem}
+    table.dp th,table.dp td{padding:.45rem .55rem;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+    table.dp th{background:#f1f4f3}
+    .st{display:inline-block;padding:.1rem .45rem;border-radius:3px;font-size:.78rem;font-weight:600;white-space:nowrap}
+    .have{background:#e3f3ea;color:#145c34}.part{background:#fff4d6;color:#7a5200}.need{background:#fde4e1;color:#8a1f12}
+    .owners{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;margin:.5rem 0 1.25rem}
+    .owners div{border:1px solid #ddd;border-radius:6px;padding:.6rem .75rem;font-size:.88rem}
+    .owners b{display:block;margin-bottom:.2rem}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <a class="brand" href="./">GhatCast</a>
+      <nav aria-label="Sections"><a href="./#explorer">Event map</a><a href="replay.html">Storm replay</a><a href="nowcast.html">Storm nowcast</a><a href="simulate.html">Storm simulation</a><a href="live.html">Live rainfall</a><a href="scorecard.html">Scorecard</a><a href="data.html" aria-current="page">Data plan</a><a href="./#sources">Data sources</a></nav>
+    </div>
+  </header>
+  <main class="wrap replay sim">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">GhatCast-Bench · data collection</p>
+      <h1 id="title">Data plan and owners</h1>
+      <p>What GhatCast needs to train and verify its nowcasting, flood and landslide models, what we already hold, and who leads each collection. Each data owner secures access, documents the licence, and hands a cleaned copy to the shared GhatCast archive.</p>
+      <p class="mode">Working plan. Owners are proposed and are confirmed by each partner. No data-sharing agreement is implied until it is signed.</p>
+    </section>
+
+    <h2>Data owners</h2>
+    <div class="owners">
+      <div><b>AJCE · Dr. Manoj T. Joy (PI)</b>Overall data governance, sharing agreements, archive and storage.<br><small>Technical support: George Cherian (pipeline, GhatCast-Bench, this site)</small></div>
+      <div><b>CUSAT ACARR · Dr. M. G. Manoj</b>Radar and wind profiler: IMD Doppler radar (Kochi, Thiruvananthapuram), ST wind profiler, ACARR observations, rain-gauge cross-validation.</div>
+      <div><b>NIT Calicut · Dr. Chithra N. R.</b>Hydrology: river stage and discharge, dam and reservoir levels and releases, catchment boundaries.</div>
+      <div><b>IIT Palakkad · Dr. Athira P</b>Land surface: soil moisture, landslide susceptibility inputs, links to JalSuRaksha data.</div>
+      <div><b>KSDMA (translational partner)</b>Telemetry gauges, landslide and flood inventories with times, warnings issued, district response needs.</div>
+    </div>
+
+    <h2>Datasets</h2>
+    <table class="dp">
+      <thead><tr><th>Dataset</th><th>Why GhatCast needs it</th><th>Likely source</th><th>Owner</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Telemetry rain gauges (15–30 min)</td><td>Ground truth for every score; model input</td><td>KSDMA / IMD AWS &amp; ARG</td><td>KSDMA, with CUSAT</td><td><span class="st part">Partial: 2 events</span></td></tr>
+        <tr><td>Doppler weather radar volumes</td><td>Where and how hard rain falls now; the core nowcast input</td><td>IMD DWR Kochi, Thiruvananthapuram</td><td>CUSAT</td><td><span class="st need">Needed</span></td></tr>
+        <tr><td>Wind profiler</td><td>Storm steering winds; beats the GFS steering baseline</td><td>CUSAT ST radar</td><td>CUSAT</td><td><span class="st need">Needed</span></td></tr>
+        <tr><td>Satellite rainfall</td><td>Coverage where there are no gauges</td><td>NASA IMERG; INSAT-3D/3DR (MOSDAC)</td><td>AJCE</td><td><span class="st part">IMERG in hand · INSAT needed</span></td></tr>
+        <tr><td>Landslide inventory with times</td><td>Labels for landslide early warning</td><td>KSDMA, GSI</td><td>KSDMA, with IIT Palakkad</td><td><span class="st part">Partial: 2 events</span></td></tr>
+        <tr><td>River stage and discharge</td><td>Labels and inputs for flood forecasting</td><td>CWC, Kerala WRD / IDRB</td><td>NIT Calicut</td><td><span class="st need">Needed</span></td></tr>
+        <tr><td>Dam and reservoir levels, releases</td><td>Downstream flood timing</td><td>KSEB, Kerala WRD</td><td>NIT Calicut</td><td><span class="st need">Needed</span></td></tr>
+        <tr><td>Soil moisture</td><td>Antecedent wetness: when rain becomes a landslide</td><td>SMAP, ISRO; field sensors</td><td>IIT Palakkad</td><td><span class="st need">Needed</span></td></tr>
+        <tr><td>Terrain, land use, soils</td><td>Slope and runoff model inputs</td><td>SRTM / Cartosat DEM, Bhuvan, NBSS&amp;LUP</td><td>IIT Palakkad, NIT Calicut</td><td><span class="st part">SRTM in hand</span></td></tr>
+        <tr><td>Warnings issued and response logs</td><td>Measure usefulness to KSDMA, not just accuracy</td><td>KSDMA, IMD</td><td>KSDMA</td><td><span class="st need">Needed</span></td></tr>
+        <tr><td>Live model rainfall</td><td>Real-time demo feed</td><td>Open-Meteo, RainViewer</td><td>AJCE</td><td><span class="st have">In hand</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Priority events</h2>
+    <p>Kootickal, Oct 2021 and Wayanad, Jul 2024 (in the prototype); Kerala floods, Aug 2018; Pettimudi, Aug 2020; Kavalappara and Puthumala, Aug 2019. For each event: 7 days either side, at the finest time step available.</p>
+  </main>
+</body>
+</html>
