@@ -52,7 +52,7 @@
     <table class="dp">
       <thead><tr><th>Dataset</th><th>Why GhatCast needs it</th><th>Likely source</th><th>Owner</th><th>Status</th></tr></thead>
       <tbody id="dp-rows">
-        <tr><td>Telemetry rain gauges (15–30 min)</td><td>Ground truth for every score; model input</td><td>KSDMA / IMD AWS &amp; ARG</td><td>KSDMA, with CUSAT</td><td><span class="st part">Partial: 2 events</span></td></tr>
+        <tr><td>Telemetry rain gauges (15–30 min)</td><td>Ground truth for every score; model input</td><td>Kerala Surface Water Dept via India-WRIS NWDP (public); KSDMA; IMD AWS &amp; ARG</td><td>KSDMA, with CUSAT</td><td><span class="st part">Partial: hourly 2021–2025</span></td></tr>
         <tr><td>Doppler weather radar volumes</td><td>Where and how hard rain falls now; the core nowcast input</td><td>IMD DWR Kochi, Thiruvananthapuram</td><td>CUSAT</td><td><span class="st need">Needed</span></td></tr>
         <tr><td>Wind profiler</td><td>Storm steering winds; beats the GFS steering baseline</td><td>CUSAT ST radar</td><td>CUSAT</td><td><span class="st need">Needed</span></td></tr>
         <tr><td>Satellite rainfall</td><td>Coverage where there are no gauges</td><td>NASA IMERG; INSAT-3D/3DR (MOSDAC)</td><td>AJCE</td><td><span class="st part">IMERG in hand · INSAT needed</span></td></tr>
@@ -60,7 +60,7 @@
         <tr><td>River stage and discharge</td><td>Labels and inputs for flood forecasting</td><td>CWC, Kerala WRD / IDRB</td><td>NIT Calicut</td><td><span class="st need">Needed</span></td></tr>
         <tr><td>Dam and reservoir levels, releases</td><td>Downstream flood timing</td><td>KSEB, Kerala WRD</td><td>NIT Calicut</td><td><span class="st need">Needed</span></td></tr>
         <tr><td>Soil moisture</td><td>Antecedent wetness: when rain becomes a landslide</td><td>SMAP, ISRO; field sensors</td><td>IIT Palakkad</td><td><span class="st need">Needed</span></td></tr>
-        <tr><td>Terrain, land use, soils</td><td>Slope and runoff model inputs</td><td>SRTM / Cartosat DEM, Bhuvan, NBSS&amp;LUP</td><td>IIT Palakkad, NIT Calicut</td><td><span class="st part">SRTM in hand</span></td></tr>
+        <tr><td>Terrain, land use, soils</td><td>Slope and runoff model inputs</td><td>Copernicus / SRTM DEM, Cartosat, Bhuvan, NBSS&amp;LUP</td><td>IIT Palakkad, NIT Calicut</td><td><span class="st part">DEM in hand</span></td></tr>
         <tr><td>Warnings issued and response logs</td><td>Measure usefulness to KSDMA, not just accuracy</td><td>KSDMA, IMD</td><td>KSDMA</td><td><span class="st need">Needed</span></td></tr>
         <tr><td>Live model rainfall</td><td>Real-time demo feed</td><td>Open-Meteo, RainViewer</td><td>AJCE</td><td><span class="st have">In hand</span></td></tr>
       </tbody>
