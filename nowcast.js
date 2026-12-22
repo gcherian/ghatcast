@@ -249,6 +249,10 @@ function render() {
   const ahead = L === 1 ? "30 minutes" : L === 2 ? "1 hour" : L === 3 ? "90 minutes" : "2 hours";
   byId("cap-fc").textContent = `Nowcast: rain expected at ${hhmm(tv)}, made at ${hhmm(t0)} (${ahead} ahead)`;
   byId("cap-ob").textContent = `What the gauges recorded at ${hhmm(tv)}`;
+  if (SAT && byId("nc-sat").checked && SAT.frames[tv]) {
+    satOver.setUrl(paintSat(SAT.frames[tv])).setOpacity(0.8); overOb.setOpacity(0);
+    byId("cap-ob").textContent = `What NASA's IMERG satellite estimate showed at ${hhmm(tv)} (gauges as dots)`;
+  } else if (satOver) { satOver.setOpacity(0); overOb.setOpacity(0.85); }
 
   const [u, v] = motion(t0, m), spd = Math.hypot(u, v);
   const sec = L * STEP_S, start = D.event_marker;
@@ -354,6 +358,26 @@ function drawSkill() {
   byId("nc-findings").replaceChildren(ul);
 }
 
+let SAT = null, satOver = null;
+function paintSat(frame) {
+  const c = document.createElement("canvas"); c.width = SAT.cols; c.height = SAT.rows;
+  const x = c.getContext("2d"), img = x.createImageData(SAT.cols, SAT.rows);
+  frame.forEach((v, i) => { const mmh = v / 10; if (mmh < 0.5) return; const [r, g, b] = rainColor(mmh); img.data.set([r, g, b, 230], i * 4); });
+  x.putImageData(img, 0, 0); return c.toDataURL();
+}
+async function loadSat(caseId) {
+  try {
+    const r = await fetch(`sim/imerg-${caseId}.json`); if (!r.ok) return;
+    SAT = await r.json();
+    satOver = L.imageOverlay(paintSat(SAT.frames.find(f => f) || []), [[SAT.south, SAT.west], [SAT.north, SAT.east]], { opacity: 0 }).addTo(mapOb);
+    satOver.getElement().style.imageRendering = "pixelated";
+    byId("nc-sat-wrap").hidden = false;
+    byId("nc-sat").addEventListener("change", render);
+    if (new URLSearchParams(location.search).get("sat") === "1") byId("nc-sat").checked = true;
+    byId("nc-credits").textContent += " Satellite rain: " + SAT.credits + ".";
+  } catch (e) { /* layer is optional */ }
+}
+
 function buildMaps() {
   const b = L.latLngBounds([[D.grid.south, D.grid.west], [D.grid.north, D.grid.east]]);
   const make = id => {
@@ -421,6 +445,7 @@ async function start() {
     byId("nc-credits").textContent = D.credits + " " + D.wind_note + ".";
     mapFc.invalidateSize(); mapOb.invalidateSize();
     drawSkill();
+    await loadSat(caseId);
     render();
     new ResizeObserver(drawChart).observe(byId("nc-chart"));
   } catch (error) {
