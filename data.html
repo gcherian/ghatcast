@@ -17,7 +17,10 @@
     .owners{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;margin:.5rem 0 1.25rem}
     .owners div{border:1px solid #ddd;border-radius:6px;padding:.6rem .75rem;font-size:.88rem}
     .owners b{display:block;margin-bottom:.2rem}
+      .btn{display:inline-block;padding:.4rem .8rem;border-radius:4px;background:#102e34;color:#fff;text-decoration:none;font-size:.88rem;margin:.15rem .3rem .15rem 0}
+    ol.flow li{margin:.3rem 0}
   </style>
+  <script src="data.js" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -44,9 +47,11 @@
     </div>
 
     <h2>Datasets</h2>
+    <p class="dp-actions"><a class="btn" href="https://docs.google.com/spreadsheets/d/1RNOy6_lebmc0h6F0tUqGD6IfTST7h9CwdC3UgyjD-v4/edit">Edit the register</a> <a class="btn" href="https://drive.google.com/drive/folders/1WoKQ0IoeO5daQxzIGjsIa9q4IuNK2WE7">Upload data</a> <a class="btn" href="https://docs.google.com/document/d/1xPNCh2xtWmYLvsVz2wDMyDUXAxgnohvEiBgDlsoLY8M/edit">How to upload</a></p>
+    <p id="dp-src" role="status"><small>Showing the saved plan.</small></p>
     <table class="dp">
       <thead><tr><th>Dataset</th><th>Why GhatCast needs it</th><th>Likely source</th><th>Owner</th><th>Status</th></tr></thead>
-      <tbody>
+      <tbody id="dp-rows">
         <tr><td>Telemetry rain gauges (15–30 min)</td><td>Ground truth for every score; model input</td><td>KSDMA / IMD AWS &amp; ARG</td><td>KSDMA, with CUSAT</td><td><span class="st part">Partial: 2 events</span></td></tr>
         <tr><td>Doppler weather radar volumes</td><td>Where and how hard rain falls now; the core nowcast input</td><td>IMD DWR Kochi, Thiruvananthapuram</td><td>CUSAT</td><td><span class="st need">Needed</span></td></tr>
         <tr><td>Wind profiler</td><td>Storm steering winds; beats the GFS steering baseline</td><td>CUSAT ST radar</td><td>CUSAT</td><td><span class="st need">Needed</span></td></tr>
@@ -60,6 +65,17 @@
         <tr><td>Live model rainfall</td><td>Real-time demo feed</td><td>Open-Meteo, RainViewer</td><td>AJCE</td><td><span class="st have">In hand</span></td></tr>
       </tbody>
     </table>
+
+    <h2>Data workflow</h2>
+    <ol class="flow">
+      <li><b>Request.</b> The owner asks the source agency and files the agreement or licence.</li>
+      <li><b>Upload.</b> Raw files go in the owner's folder exactly as received, under <code>raw/&lt;event&gt;_&lt;source&gt;</code>.</li>
+      <li><b>Describe.</b> A short README: source, period, time step, units, time zone, restrictions.</li>
+      <li><b>Register.</b> The owner updates status in the register; this page updates with it.</li>
+      <li><b>Clean.</b> AJCE converts to the common GhatCast format and adds it to the scorecard.</li>
+      <li><b>Review.</b> The owner checks the cleaned copy before it is used.</li>
+    </ol>
+    <p><small>Editing and uploading need access granted by the PI. Research use only; nothing is passed on without the source's written permission.</small></p>
 
     <h2>Priority events</h2>
     <p>Kootickal, Oct 2021 and Wayanad, Jul 2024 (in the prototype); Kerala floods, Aug 2018; Pettimudi, Aug 2020; Kavalappara and Puthumala, Aug 2019. For each event: 7 days either side, at the finest time step available.</p>
