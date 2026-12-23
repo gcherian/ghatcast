@@ -32,8 +32,8 @@
     <section class="intro" aria-labelledby="title">
       <p class="eyebrow">GhatCast-Bench · baseline results</p>
       <h1 id="title">Verification scorecard</h1>
-      <p>How well three simple nowcasts predicted heavy rain at the telemetry gauges, 30 minutes to 2 hours ahead, in the Kootickal 2021 and Wayanad 2024 storms. Each forecast uses only the data available at that moment and is checked against what the gauge recorded next.</p>
-      <p class="mode">These are baselines, not GhatCast's AI models. They set the bar the funded models must beat. Scores come from the same code as the Storm nowcast page.</p>
+      <p>How well three simple nowcasts and a first learned model predicted heavy rain at the telemetry gauges, 30 minutes to 2 hours ahead, in the Kootickal 2021 and Wayanad 2024 storms. Each forecast uses only the data available at that moment and is checked against what the gauge recorded next.</p>
+      <p class="mode">Three simple baselines, plus GhatCast's first small learned model, which uses gauges only. They set the bar the funded models must beat. Scores come from the same code as the Storm nowcast page.</p>
     </section>
     <p id="sc-status" role="status">Loading scores…</p>
     <div id="sc-body"></div>
@@ -45,7 +45,8 @@
         <dt>POD (probability of detection)</dt><dd>Share of heavy-rain half-hours that were forecast.</dd>
         <dt>FAR (false alarm ratio)</dt><dd>Share of heavy-rain forecasts that did not happen. Lower is better.</dd>
         <dt>Error</dt><dd>Mean absolute error of the rain rate at the gauge, mm per hour, over all gauge-half-hours.</dd>
-        <dt>Methods</dt><dd><b>Persistence</b>: the rain stays where it is. <b>Steering wind</b>: the rain moves with the GFS 850 hPa wind. <b>Tracked from gauges</b>: the rain moves the way it moved across the gauges in the last hours.</dd>
+        <dt>Methods</dt><dd><b>Persistence</b>: the rain stays where it is. <b>Steering wind</b>: the rain moves with the GFS 850 hPa wind. <b>Tracked from gauges</b>: the rain moves the way it moved across the gauges in the last hours. <b>Learned model</b>: gradient-boosted trees using recent rain at the gauge and its neighbours, their distance and direction, time and season. Its alarm level is tuned on training months, never on these storms; the simple methods alarm at the heavy-rain threshold itself, so persistence with its alarm level tuned the same way is included in the comparison too.</dd>
+        <dt>Model minus simple method</dt><dd>The 95% range of the CSI difference, from resampling 6-hour blocks of the storm. If the range includes zero, there is no clear difference. With only three days per storm, these ranges are rough.</dd>
       </dl>
       <p>Scores are left out where fewer than <span id="sc-min"></span> gauge-half-hours could be checked (rain arriving from areas with no gauge upwind cannot be scored).</p>
     </section>

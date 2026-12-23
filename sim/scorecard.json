@@ -171,6 +171,160 @@
      "corr": 0.23
     },
     "missing_steps": 0
+   },
+   "model": {
+    "1": {
+     "csi": 0.3147914032869785,
+     "hits": 249,
+     "misses": 179,
+     "fa": 363,
+     "n": 7350,
+     "threshold": 0.15,
+     "minus": {
+      "none": {
+       "csi": 0.30441640378548895,
+       "range": [
+        -0.006,
+        0.025
+       ]
+      },
+      "gfs": {
+       "csi": 0.31569965870307165,
+       "range": [
+        -0.017,
+        0.025
+       ]
+      },
+      "track": {
+       "csi": 0.3098827470686767,
+       "range": [
+        -0.017,
+        0.028
+       ]
+      },
+      "persist_tuned": {
+       "csi": 0.3018867924528302,
+       "range": [
+        -0.009,
+        0.031
+       ]
+      }
+     }
+    },
+    "2": {
+     "csi": 0.23154701718907988,
+     "hits": 229,
+     "misses": 169,
+     "fa": 591,
+     "n": 6707,
+     "threshold": 0.09,
+     "minus": {
+      "none": {
+       "csi": 0.2046875,
+       "range": [
+        -0.005,
+        0.056
+       ]
+      },
+      "gfs": {
+       "csi": 0.21241830065359477,
+       "range": [
+        -0.006,
+        0.05
+       ]
+      },
+      "track": {
+       "csi": 0.2413793103448276,
+       "range": [
+        -0.028,
+        0.024
+       ]
+      },
+      "persist_tuned": {
+       "csi": 0.2112676056338028,
+       "range": [
+        -0.013,
+        0.042
+       ]
+      }
+     }
+    },
+    "3": {
+     "csi": 0.2085828343313373,
+     "hits": 209,
+     "misses": 172,
+     "fa": 621,
+     "n": 6204,
+     "threshold": 0.07,
+     "minus": {
+      "none": {
+       "csi": 0.16587677725118483,
+       "range": [
+        -0.016,
+        0.092
+       ]
+      },
+      "gfs": {
+       "csi": 0.16474464579901152,
+       "range": [
+        -0.012,
+        0.098
+       ]
+      },
+      "track": {
+       "csi": 0.19073083778966132,
+       "range": [
+        -0.006,
+        0.061
+       ]
+      },
+      "persist_tuned": {
+       "csi": 0.1870824053452116,
+       "range": [
+        -0.025,
+        0.061
+       ]
+      }
+     }
+    },
+    "4": {
+     "csi": 0.17945823927765236,
+     "hits": 159,
+     "misses": 180,
+     "fa": 547,
+     "n": 5612,
+     "threshold": 0.06,
+     "minus": {
+      "none": {
+       "csi": 0.1416382252559727,
+       "range": [
+        -0.029,
+        0.089
+       ]
+      },
+      "gfs": {
+       "csi": 0.14705882352941177,
+       "range": [
+        -0.02,
+        0.081
+       ]
+      },
+      "track": {
+       "csi": 0.1422924901185771,
+       "range": [
+        0.003,
+        0.079
+       ]
+      },
+      "persist_tuned": {
+       "csi": 0.1517386722866175,
+       "range": [
+        -0.028,
+        0.064
+       ]
+      }
+     }
+    }
    }
   },
   "wayanad-2024": {
@@ -342,7 +496,190 @@
      "corr": -0.34
     },
     "missing_steps": 0
+   },
+   "model": {
+    "1": {
+     "csi": 0.2814569536423841,
+     "hits": 85,
+     "misses": 83,
+     "fa": 134,
+     "n": 1377,
+     "threshold": 0.15,
+     "minus": {
+      "none": {
+       "csi": 0.26171875,
+       "range": [
+        -0.031,
+        0.057
+       ]
+      },
+      "gfs": {
+       "csi": 0.25471698113207547,
+       "range": [
+        -0.018,
+        0.084
+       ]
+      },
+      "track": {
+       "csi": 0.27235772357723576,
+       "range": [
+        -0.008,
+        0.04
+       ]
+      },
+      "persist_tuned": {
+       "csi": 0.286231884057971,
+       "range": [
+        -0.06,
+        0.033
+       ]
+      }
+     }
+    },
+    "2": {
+     "csi": 0.2277992277992278,
+     "hits": 59,
+     "misses": 50,
+     "fa": 150,
+     "n": 906,
+     "threshold": 0.09,
+     "minus": {
+      "none": {
+       "csi": 0.1686046511627907,
+       "range": [
+        -0.015,
+        0.135
+       ]
+      },
+      "gfs": {
+       "csi": 0.1,
+       "range": [
+        0.062,
+        0.163
+       ]
+      },
+      "track": {
+       "csi": 0.17721518987341772,
+       "range": [
+        -0.004,
+        0.094
+       ]
+      },
+      "persist_tuned": {
+       "csi": 0.19534883720930232,
+       "range": [
+        -0.006,
+        0.057
+       ]
+      }
+     }
+    },
+    "3": {
+     "csi": 0.19767441860465115,
+     "hits": 17,
+     "misses": 7,
+     "fa": 62,
+     "n": 203,
+     "threshold": 0.07,
+     "minus": {
+      "none": {
+       "csi": 0.175,
+       "range": [
+        -0.074,
+        0.125
+       ]
+      },
+      "gfs": {
+       "csi": 0.0,
+       "range": [
+        0.108,
+        0.255
+       ]
+      },
+      "track": {
+       "csi": 0.1891891891891892,
+       "range": [
+        -0.072,
+        0.128
+       ]
+      },
+      "persist_tuned": {
+       "csi": 0.16923076923076924,
+       "range": [
+        -0.015,
+        0.086
+       ]
+      }
+     }
+    },
+    "4": {
+     "csi": 0.2,
+     "hits": 1,
+     "misses": 0,
+     "fa": 4,
+     "n": 12,
+     "threshold": 0.06,
+     "minus": {
+      "none": {
+       "csi": 0.0,
+       "range": [
+        0.0,
+        0.25
+       ]
+      },
+      "gfs": {
+       "csi": 0.0,
+       "range": [
+        0.0,
+        0.25
+       ]
+      },
+      "track": {
+       "csi": 0.0,
+       "range": [
+        0.0,
+        0.25
+       ]
+      },
+      "persist_tuned": {
+       "csi": 0.25,
+       "range": [
+        -0.083,
+        0.0
+       ]
+      }
+     }
+    }
    }
   }
+ },
+ "archive": {
+  "leads": {
+   "1": {
+    "model": 0.1888665002556314,
+    "persist": 0.15762513114855273,
+    "months": 18,
+    "wins": 16
+   },
+   "2": {
+    "model": 0.10415542363734484,
+    "persist": 0.07223662217485041,
+    "months": 18,
+    "wins": 14
+   },
+   "3": {
+    "model": 0.0768374398722877,
+    "persist": 0.05374930956326305,
+    "months": 18,
+    "wins": 16
+   },
+   "4": {
+    "model": 0.06345116503234656,
+    "persist": 0.04725283696628296,
+    "months": 17,
+    "wins": 14
+   }
+  },
+  "note": "Each month is forecast by a model trained on other months, with both storms left out. April to June 2021 is excluded because the gauges then reported hourly. Both methods have their alarm level tuned the same way. Scores are lower than in the storms because heavy rain is rare on ordinary days. The archive lists rain readings only, so a gauge counts as dry if it reported within 1.5 days either side."
  }
 }
